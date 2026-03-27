@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD SAYANG💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            z-index: 10;
+            max-width: 360px;
+            width: 90%;
+            margin: 20px auto;
+            border: 1px solid #f0f0f0;
+        }
+
+        /* ----- Gaya Photobooth Strip ----- */
+        .photobooth-strip {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+        }
+
+        .photobooth-strip::before, .photobooth-strip::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 8px;
+            height: 100%;
+            background-image: radial-gradient(#d1d1d1 40%, transparent 41%);
+            background-size: 8px 16px;
+            background-repeat: repeat-y;
+            opacity: 0.5;
+        }
+        .photobooth-strip::before { left: 4px; }
+        .photobooth-strip::after { right: 4px; }
+
+        .pb-frame {
+            width: 100%;
+            height: 150px;
+            overflow: hidden;
+            border-radius: 3px;
+            border: 2px solid #fff;
+        }
+
+        .pb-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(80%) sepia(20%); /* Efek vintage awal */
+            transition: 0.8s ease;
+        }
+
+        h1 { 
+            font-family: 'Pacifico', cursive; 
+            color: #ff4d6d; 
+            font-size: 28px; 
+            margin: 10px 0; 
+        }
+        p { color: #666; line-height: 1.6; font-size: 14px; margin-bottom: 10px;}
+        
+        .special-msg {
+            font-size: 16px;
+            font-weight: 600;
+            color: #444;
+            display: none;
+            margin-top: 15px;
+            animation: fadeIn 2s;
+        }
+
+        .btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3);
+        }
+
+        .heart {
+            position: absolute;
+            color: #ffb3c1;
+            animation: moveUp 4s linear forwards;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="birthdaySong" loop>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="photobooth-strip">
+            <div class="pb-frame"><img src="foto1.jpg" alt="Foto 1"></div>
+            <div class="pb-frame"><img src="foto2.jpg" alt="Foto 2"></div>
+            <div class="pb-frame"><img src="foto3.jpg" alt="Foto 3"></div>
+        </div>
+        
+        <h1 id="title">Happy Birthday❤️</h1>
+        <p id="message">buat kekasih hatiku yang paling cantik dan lucu</p>
+        <p id="specialMsg" class="special-msg">Selamat ulang tahun sayang❤️<br>Semoga hari kamu seindah senyum kamu di foto ini ya sayang. makasi juga uda jadi bagian terbaik dalam hidup aku. semoga juga apa yang kamu doain bisa terwujud ya sayang,sehat" juga pacarku semoga juga kita bisa terus bareng ampe kedepannya❤️.</p>
+        
+        <button class="btn" id="btnAction" onclick="showSurprise()">Buka Pesan ✨</button>
+    </div>
+
+    <script>
+        function showSurprise() {
+            const song = document.getElementById('birthdaySong');
+            
+            // Logika paksa putar musik
+            song.muted = false;
+            song.volume = 1.0;
+            
+            let playPromise = song.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    console.log("Musik jalan!");
+                }).catch(error => {
+                    console.log("Autoplay gagal, mencoba fallback...");
+                    // Fallback: jika gagal, musik akan dimainkan saat user klik apa saja di layar
+                    document.body.addEventListener('click', () => {
+                        song.play();
+                    }, { once: true });
+                });
+            }
+
+            // Update Konten Visual
+            document.getElementById('title').innerText = "I Love You! ❤️";
+            document.getElementById('message').style.display = 'none';
+            document.getElementById('specialMsg').style.display = 'block';
+            document.getElementById('btnAction').style.display = 'none';
+
+            // Ubah foto jadi berwarna (Aesthetic Transition)
+            const images = document.querySelectorAll('.pb-frame img');
+            images.forEach(img => {
+                img.style.filter = 'none';
+            });
+
+            // Jalankan Hujan Hati
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+    </script>
+</body>
+</html>
